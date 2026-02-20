@@ -1,0 +1,15 @@
+syntax = "proto3";
+package recommendation;
+
+service RecommendationService {
+  rpc GetRecommendations (RecommendationRequest) returns (RecommendationResponse);
+}
+
+message RecommendationRequest {
+  string patient_id = 1;
+  repeated string signals = 2;
+}
+
+message RecommendationResponse {
+  repeated string product_ids = 1;
+}

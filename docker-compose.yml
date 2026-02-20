@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  graphql-gateway:
+    build: ./graphql-gateway
+    ports:
+      - "4100:4100"
+    environment:
+      PORT: 4100
+
+  web-app:
+    build: ./web-app
+    ports:
+      - "5174:5173"
+    environment:
+      VITE_API_URL: http://localhost:4100/graphql
+    depends_on:
+      - graphql-gateway
+
+  recommendation-service-go:
+    build: ./recommendation-service-go
+    ports:
+      - "8085:8085"
